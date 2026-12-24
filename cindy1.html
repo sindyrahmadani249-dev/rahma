@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="id" data-bs-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Institut Teknologi Nusantara</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --maroon-gelap: #2b070e;
+    --maroon: #800020;
+    --maroon-terang: #be123c;
+    --surya: #ffe4e6;
+    --jendela: #fda4af;
+    --langit: linear-gradient(160deg, #2b070e, #5c0b1e 45%, #800020 80%, #fda4af);
+  }
+  [data-bs-theme=dark] {
+    --surya: #fecdd3;
+    --jendela: #fde047;
+    --langit: linear-gradient(160deg, #170307, #2b070e 65%, #5c0b1e);
+  }
+  body {
+    font-family: 'Outfit', system-ui, sans-serif;
+  }
+  h1, h2, .angka {
+    font-weight: 800;
+    letter-spacing: -0.025em;
+  }
+  section {
+    scroll-margin-top: 76px;
+  }
+  .navbar, .pmb {
+    background: var(--maroon-gelap);
+    color: #fff;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .pmb {
+    border-bottom: none;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .hero {
+    background: var(--langit);
+    min-height: 90vh;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: #fff;
+  }
+  .hero h1 {
+    font-size: clamp(2.6rem, 7vw, 5.2rem);
+    line-height: 1.05;
+    text-shadow: 0 4px 30px rgba(43, 7, 14, 0.7);
+  }
+  .surya {
+    position: absolute;
+    right: 12%;
+    bottom: 24%;
+    width: clamp(90px, 15vw, 180px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--surya);
+    box-shadow: 0 0 100px 35px rgba(253, 164, 175, 0.55);
+    animation: terbit 2.5s ease-out both;
+  }
+  @keyframes terbit {
+    from { transform: translateY(300px); opacity: 0; }
+  }
+  .hero svg {
+    position: relative;
+    width: 100%;
+    height: clamp(170px, 34vh, 320px);
+    display: block;
+  }
+  .isi {
+    position: relative;
+    z-index: 2;
+  }
+  .btn-jingga {
+    background: var(--maroon-terang);
+    color: #fff;
+    font-weight: 800;
+    border: none;
+  }
+  .btn-jingga:hover {
+    background: var(--maroon);
+    color: #fff;
+  }
+  .nav-pills .nav-link.active {
+    background-color: var(--maroon-terang);
+    color: #fff;
+    font-weight: 600;
+  }
+  .nav-pills .nav-link {
+    color: inherit;
+    border-radius: 999px;
+    padding: 0.45rem 1.25rem;
+  }
+  .angka {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    color: var(--maroon-terang);
+  }
+  .prodi {
+    border-radius: 1rem;
+    border: 1px solid var(--bs-border-color);
+    transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+  }
+  .prodi:hover {
+    transform: translateY(-6px);
+    border-color: var(--maroon-terang);
+    box-shadow: 0 12px 24px -10px rgba(128, 0, 32, 0.25);
+  }
+  .berita {
+    min-height: 300px;
+  }
+  .accordion-button:not(.collapsed) {
+    background-color: rgba(128, 0, 32, 0.12);
+    color: var(--maroon-terang);
+    font-weight: 600;
+  }
+  .accordion-button:focus {
+    box-shadow: 0 0 0 0.2rem rgba(128, 0, 32, 0.25);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .surya { animation: none; }
+    .prodi { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg sticky-top" data-bs-theme="dark">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="#">🏛️ Institut Nusantara</a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Buka menu"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto me-3">
+        <li><a class="nav-link" href="#program">Program studi</a></li>
+        <li><a class="nav-link" href="#kabar">Berita dan agenda</a></li>
+      </ul>
+      <button id="tombolTema" class="btn btn-outline-light btn-sm me-2 rounded-pill px-3"></button>
+      <button class="btn btn-jingga btn-sm rounded-pill px-3" data-bs-toggle="modal" data-bs-target="#daftar">Daftar</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="surya"></div>
+  <div class="container isi pt-5">
+    <h1 class="col-lg-9">Bangun inovasi global bersama Nusantara</h1>
+    <p class="fs-5 col-lg-6">Seleksi Jalur Beasiswa Prestasi ditutup dalam <strong id="sisa"></strong> hari.</p>
+    <button class="btn btn-jingga btn-lg rounded-pill px-4 me-2 mb-2" data-bs-toggle="modal" data-bs-target="#daftar">Daftar beasiswa</button>
+    <a class="btn btn-outline-light btn-lg rounded-pill px-4 mb-2" href="#program">Jelajahi jurusan</a>
+  </div>
+  <svg viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <g fill="#2b070e">
+      <path d="M180 170h260v120H180zM760 170h260v120H760zM440 110h320v180H440zM420 115 600 40l180 75zM597 5h5v40h-5z"/>
+      <path d="M0 270Q150 230 300 265T600 260T900 265T1200 245V300H0Z"/>
+    </g>
+    <path d="M601 6h36l-10 10 10 10h-36Z" fill="#be123c"/>
+    <g id="jendela" style="fill:var(--jendela)"></g>
+  </svg>
+</header>
+
+<main>
+  <div class="container py-5">
+    <div class="row text-center g-4">
+      <div class="col-6 col-md-3"><div class="angka" data-n="8200" data-s="+">0</div>Mahasiswa aktif</div>
+      <div class="col-6 col-md-3"><div class="angka" data-n="6">0</div>Program unggulan</div>
+      <div class="col-6 col-md-3"><div class="angka" data-n="240">0</div>Dosen & peneliti</div>
+      <div class="col-6 col-md-3"><div class="angka" data-n="96" data-s="%">0</div>Tingkat kepuasan alumni</div>
+    </div>
+  </div>
+
+  <section id="program" class="container py-4">
+    <h2>Temukan jurusan impianmu</h2>
+    <div class="nav nav-pills my-3 gap-2" id="filter">
+      <button class="nav-link active" data-f="semua">Semua</button>
+      <button class="nav-link" data-f="rek">Rekayasa</button>
+      <button class="nav-link" data-f="des">Desain</button>
+      <button class="nav-link" data-f="kes">Kesehatan</button>
+    </div>
+    <div class="row g-4" id="kartu"></div>
+  </section>
+
+  <section id="kabar" class="container py-5">
+    <div class="row g-4">
+      <div class="col-lg-7">
+        <h2>Berita terbaru</h2>
+        <div id="geser" class="carousel slide rounded-4 overflow-hidden text-white shadow-sm" data-bs-ride="carousel">
+          <div class="carousel-inner">
+            <div class="carousel-item active"><div class="berita p-5 d-flex flex-column justify-content-end" style="background:linear-gradient(135deg,#2b070e,#800020)"><h3>Riset panel surya raih pendanaan internasional</h3><p>Tim dosen dan mahasiswa kembangkan sel surya efisien untuk daerah pesisir.</p></div></div>
+            <div class="carousel-item"><div class="berita p-5 d-flex flex-column justify-content-end" style="background:linear-gradient(135deg,#4c0519,#be123c)"><h3>Pameran Desain Tahunan resmi dibuka</h3><p>Menampilkan lebih dari 120 karya arsitektur dan produk kreatif mahasiswa.</p></div></div>
+            <div class="carousel-item"><div class="berita p-5 d-flex flex-column justify-content-end" style="background:linear-gradient(135deg,#3b0712,#9f1239)"><h3>Kerja sama pertukaran pelajar ke Jepang</h3><p>Program beasiswa penuh selama satu semester untuk mahasiswa tingkat akhir.</p></div></div>
+          </div>
+          <button class="carousel-control-prev" data-bs-target="#geser" data-bs-slide="prev" aria-label="Sebelumnya"><span class="carousel-control-prev-icon"></span></button>
+          <button class="carousel-control-next" data-bs-target="#geser" data-bs-slide="next" aria-label="Berikutnya"><span class="carousel-control-next-icon"></span></button>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <h2>Agenda kampus</h2>
+        <div class="accordion rounded-4 overflow-hidden" id="agenda">
+          <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button" data-bs-toggle="collapse" data-bs-target="#a1">10 Februari 2027: Campus Expo & Tur Lab</button></h3><div id="a1" class="accordion-collapse collapse show" data-bs-parent="#agenda"><div class="accordion-body">Kunjungan langsung ke studio desain dan laboratorium robotika.</div></div></div>
+          <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#a2">18 Maret 2027: Webinar Energi Terbarukan</button></h3><div id="a2" class="accordion-collapse collapse" data-bs-parent="#agenda"><div class="accordion-body">Diskusi bersama pakar industri hijau dan alumni sukses.</div></div></div>
+          <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#a3">30 April 2027: Batas Akhir Beasiswa</button></h3><div id="a3" class="accordion-collapse collapse" data-bs-parent="#agenda"><div class="accordion-body">Unggah portofolio dan rapor sebelum pukul 23.59 WIB.</div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pmb text-center py-4">© 2027 Institut Teknologi Nusantara. Contoh desain halaman kampus.</footer>
+
+<div class="modal fade" id="info" tabindex="-1" aria-labelledby="namaProdi" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered"><div class="modal-content rounded-4">
+    <div class="modal-header"><h3 class="modal-title fs-5" id="namaProdi"></h3><button class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button></div>
+    <div class="modal-body" id="prospek"></div>
+    <div class="modal-footer"><button class="btn btn-jingga rounded-pill px-4" data-bs-toggle="modal" data-bs-target="#daftar">Daftar di prodi ini</button></div>
+  </div></div>
+</div>
+
+<div class="modal fade" id="daftar" tabindex="-1" aria-labelledby="judulDaftar" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered"><form class="modal-content rounded-4" id="formDaftar" novalidate>
+    <div class="modal-header"><h3 class="modal-title fs-5" id="judulDaftar">Formulir Pendaftaran Beasiswa</h3><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button></div>
+    <div class="modal-body">
+      <label class="form-label" for="nama">Nama lengkap</label><input class="form-control mb-3" id="nama" required>
+      <label class="form-label" for="email">Email</label><input class="form-control mb-3" id="email" type="email" required>
+      <label class="form-label" for="pilih">Program studi</label><select class="form-select" id="pilih" required></select>
+    </div>
+    <div class="modal-footer"><button class="btn btn-jingga rounded-pill px-4">Kirim pendaftaran</button></div>
+  </form></div>
+</div>
+
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+  <div class="toast" id="toast" role="status"><div class="toast-body">Pendaftaran berhasil dicatat. Ini simulasi, data belum dikirim.</div></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+
+// Data program studi: [kelompok, ikon, nama, deskripsi, prospek]
+const prodi = [
+  ['rek','⚡','Teknik Elektro','Merancang sistem tenaga, elektronika, dan kendali otomatis.','Insinyur kelistrikan, spesialis IoT, teknisi otomasi'],
+  ['rek','🏗️','Teknik Sipil','Merencanakan dan membangun infrastruktur berkelanjutan.','Insinyur struktur, manajer proyek konstruksi, konsultan sipil'],
+  ['des','📐','Arsitektur','Menciptakan ruang tinggal yang fungsional dan ramah lingkungan.','Arsitek, perancang lanskap, konsultan tata kota'],
+  ['des','🎨','Desain Komunikasi Visual','Mengolah ide kreatif menjadi karya visual dan digital.','Desainer grafis, ilustrator, UI/UX designer'],
+  ['kes','🧬','Bioteknologi','Memanfaatkan sains hayati untuk solusi pangan dan medis.','Peneliti laboratorium, spesialis mutu, analis bioinformatika'],
+  ['kes','💊','Farmasi','Mempelajari peracikan, pengembangan, dan keamanan obat.','Apoteker, peneliti farmasi, pengawas kualitas obat']
+];
+
+// Kartu program studi dan filter
+function tampil(f) {
+  $('kartu').innerHTML = prodi.map((p, i) => ({ p, i })).filter(({ p }) => f === 'semua' || p[0] === f).map(({ p, i }) => `
+    <div class="col-sm-6 col-lg-4"><button class="card prodi h-100 w-100 text-start p-4" data-i="${i}" data-bs-toggle="modal" data-bs-target="#info">
+      <span class="fs-1" aria-hidden="true">${p[1]}</span><span class="h4 d-block mt-3">${p[2]}</span><span>${p[3]}</span>
+    </button></div>`).join('');
+}
+$('filter').onclick = e => {
+  const tombol = e.target.closest('[data-f]');
+  if (!tombol) return;
+  for (const b of $('filter').children) b.classList.toggle('active', b === tombol);
+  tampil(tombol.dataset.f);
+};
+$('kartu').onclick = e => {
+  const kartu = e.target.closest('[data-i]');
+  if (!kartu) return;
+  const p = prodi[kartu.dataset.i];
+  $('namaProdi').textContent = p[2];
+  $('prospek').textContent = 'Prospek karier: ' + p[4] + '.';
+  $('pilih').value = p[2];
+};
+$('pilih').innerHTML = '<option value="">Pilih program studi</option>' + prodi.map(p => `<option>${p[2]}</option>`).join('');
+
+// Jendela gedung
+let jendela = '';
+[[200,190,7,2,34], [780,190,7,2,34], [465,135,8,3,37]].forEach(([x, y, kolom, baris, jarak]) => {
+  for (let i = 0; i < kolom; i++)
+    for (let j = 0; j < baris; j++)
+      jendela += `<rect x="${x + i * jarak}" y="${y + j * 36}" width="16" height="22" rx="8"/>`;
+});
+$('jendela').innerHTML = jendela;
+
+// Hitung mundur pendaftaran
+$('sisa').textContent = Math.max(0, Math.ceil((new Date('2027-04-30T23:59:59') - Date.now()) / 86400000));
+
+// Angka berjalan saat terlihat di layar
+const amati = new IntersectionObserver(daftar => daftar.forEach(d => {
+  if (!d.isIntersecting) return;
+  amati.unobserve(d.target);
+  const el = d.target, mulai = performance.now();
+  const jalan = t => {
+    const k = Math.max(0, Math.min((t - mulai) / 1400, 1));
+    el.textContent = Math.round(el.dataset.n * k).toLocaleString('id-ID') + (el.dataset.s || '');
+    if (k < 1) requestAnimationFrame(jalan);
+  };
+  requestAnimationFrame(jalan);
+}));
+document.querySelectorAll('[data-n]').forEach(el => amati.observe(el));
+
+// Formulir pendaftaran
+$('formDaftar').onsubmit = e => {
+  e.preventDefault();
+  const form = e.target;
+  if (!form.checkValidity()) { form.classList.add('was-validated'); return; }
+  bootstrap.Modal.getInstance($('daftar')).hide();
+  form.reset();
+  form.classList.remove('was-validated');
+  bootstrap.Toast.getOrCreateInstance($('toast')).show();
+};
+
+// Mode pagi / malam
+function aturTema(mode) {
+  document.documentElement.dataset.bsTheme = mode;
+  $('tombolTema').textContent = mode === 'dark' ? '☀️ Pagi' : '🌙 Malam';
+}
+$('tombolTema').onclick = () => aturTema(document.documentElement.dataset.bsTheme === 'dark' ? 'light' : 'dark');
+aturTema('light');
+tampil('semua');
+</script>
+</body>
+</html>
